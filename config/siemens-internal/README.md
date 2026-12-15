@@ -12,13 +12,13 @@ The site is deployed at one of two hosts. Only the host differs; the rest of the
 The internal URL is the default `baseURL` in `hugo.toml`:
 
 ```
-https://internal.docs.sw.siemens.com/documentation/internal/PL20261124532499526/en-US/Mendix-Docs/public/
+https://internal.docs.sw.siemens.com/documentation/PL20261124532499526/en-US/Mendix-Docs/public/
 ```
 
 The external URL is:
 
 ```
-https://docs.sw.siemens.com/documentation/internal/PL20261124532499526/en-US/Mendix-Docs/public/
+https://docs.sw.siemens.com/documentation/PL20261124532499526/en-US/Mendix-Docs/public/
 ```
 
 The GitHub Actions workflow selects the host with the `internal_build` input. See [GitHub Actions Workflow](#github-actions-workflow). To build the external site locally, add `--baseURL` to the Hugo command and pass the same URL to `add-index-html-links.sh`.
@@ -52,7 +52,7 @@ Hugo --environment siemens-internal --cleanDestinationDir
 # canonifyURLs=true, which expands all internal links to full absolute URLs. Without the
 # baseURL argument, the script cannot tell internal links from external ones and skips them.
 bash _scripts/add-index-html-links.sh Built/Mendix-Docs/public \
-  https://internal.docs.sw.siemens.com/documentation/internal/PL20261124532499526/en-US/Mendix-Docs/public/
+  https://internal.docs.sw.siemens.com/documentation/PL20261124532499526/en-US/Mendix-Docs/public/
 ```
 
 The built site will be in `Built/Mendix-Docs/public/`, ready for deployment to the Siemens internal portal.
