@@ -49,7 +49,7 @@ jobs:
           else
             SITE_HOST="docs.sw.siemens.com"
           fi
-          echo "BASE_URL=https://${SITE_HOST}/documentation/internal/PL20261124532499526/en-US/Mendix-Docs/public/" >> "$GITHUB_ENV"
+          echo "BASE_URL=https://${SITE_HOST}/documentation/PL20261124532499526/en-US/Mendix-Docs/public/" >> "$GITHUB_ENV"
 
       - name: Report Hugo config
         run: ./node_modules/.bin/hugo config --environment siemens-internal --baseURL "$BASE_URL"
